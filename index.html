@@ -1,974 +1,419 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Título focado em SEO -->
-    <title>DJ Rapha Meireles | Música Eletrônica Experimental & Design Sonoro</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#000000">
 
-    <!-- Descrição para o Google -->
-    <meta name="description" content="Portfólio oficial do DJ Rapha Meireles. Produtor musical, compositor e sound designer explorando as fronteiras da música eletrônica experimental, EDM e trilhas sonoras.">
+  <title>Raphael Meireles (DJ Rapha Meireles) — Composição, Sound Design & DJ</title>
+  <meta name="description" content="Compositor, sound designer e DJ. Atuação entre música eletrônica experimental, funk e audiovisual. Ouça pelos canais oficiais.">
 
-    <!-- Palavras-chave -->
-    <meta name="keywords" content="DJ, produtor musical, música eletrônica experimental, sound design, compositor, trilha sonora, Taboão da Serra, São Paulo">
+  <meta property="og:title" content="Raphael Meireles (DJ Rapha Meireles)">
+  <meta property="og:description" content="Compositor, sound designer e DJ. Atuação entre música eletrônica experimental, funk e audiovisual.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="retrato.jpg">
 
-    <!-- (7) Metadados essenciais -->
-    <link rel="canonical" href="https://djraphameireles.com.br/">
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-    <meta name="theme-color" content="#000000">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
 
-    <!-- Tags de Compartilhamento (Open Graph) para Redes Sociais -->
-    <meta property="og:title" content="DJ Rapha Meireles | Portfólio">
-    <meta property="og:description" content="Produtor musical, compositor e sound designer. Ouça meus DJ sets e faixas autorais.">
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://djraphameireles.com.br">
-    <meta property="og:image" content="https://djraphameireles.com.br/imagem-compartilhamento.jpg">
-
-    <!-- (7) Twitter / X Card -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DJ Rapha Meireles | Portfólio">
-    <meta name="twitter:description" content="Produtor musical, compositor e sound designer.">
-    <meta name="twitter:image" content="https://djraphameireles.com.br/imagem-compartilhamento.jpg">
-
-    <!-- (7) JSON-LD para SEO -->
-    <script type="application/ld+json">
-    {
-      "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Raphael Meireles",
-      "alternateName": "DJ Rapha Meireles",
-      "jobTitle": "Produtor musical, compositor e sound designer",
-      "url": "https://djraphameireles.com.br",
-      "sameAs": [
-        "https://www.instagram.com/raphameireles",
-        "https://www.youtube.com/@DJRaphaMeireles/",
-        "https://soundcloud.com/djraphameireles",
-        "https://djraphameireles.bandcamp.com/"
-      ]
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --muted: rgba(255, 255, 255, 0.72);
+      --subtle: rgba(255, 255, 255, 0.42);
+      --border: rgba(255, 255, 255, 0.2);
+      /* Curva de aceleração suave (começa devagar, acelera no meio, termina devagar) */
+      --ease-soft: cubic-bezier(0.4, 0, 0.2, 1); 
     }
-    </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;700&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-    <style>
-        /* Variáveis de Tema */
-        :root {
-            --bg-color: #000000;
-            --text-color: #ffffff;
-            --border-color: rgba(255, 255, 255, 0.2);
-            --transition-smooth: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+    html, body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 300;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
+    }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+    a, button { cursor: pointer; color: inherit; }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            font-family: 'Space Grotesk', sans-serif;
-            font-weight: 300;
-            line-height: 1.5;
-            -webkit-font-smoothing: antialiased;
-            display: flex;
-            overflow-x: hidden;
-            min-height: 100vh;
-            /* (8) Cursor padrão contextual em vez de global */
-            cursor: default;
-        }
+    :focus-visible {
+      outline: 2px solid var(--fg);
+      outline-offset: 4px;
+    }
 
-        /* (8) Cursores apropriados por tipo de elemento */
-        p, .artigo-conteudo-modal, .email-link, .artigo-conteudo-modal * {
-            cursor: auto;
-        }
-        button, a, .nav-btn, .play-btn, .artigo-item, .back-to-top, .menu-toggle-btn {
-            cursor: pointer;
-        }
+    /* ANIMAÇÃO DE ENTRADA */
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-        /* (13) Trava de scroll robusta para iOS */
-        body.player-open {
-            overflow: hidden;
-            position: fixed;
-            width: 100%;
-            left: 0;
-            right: 0;
-        }
+    /* Faixa topo */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 2rem;
+      border-bottom: 1px solid var(--border);
+      font-family: 'Syne', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      opacity: 0;
+      animation: fadeInUp 1.5s var(--ease-soft) forwards;
+    }
 
-        /* (18 - incluído por dependência de foco) Foco visível consistente */
-        :focus-visible {
-            outline: 2px solid var(--text-color);
-            outline-offset: 3px;
-        }
+    .topbar .status {
+      color: var(--subtle);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 400;
+      letter-spacing: 1.5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
 
-        /* (5) Respeita usuários sensíveis a movimento */
-        @media (prefers-reduced-motion: reduce) {
-            *, *::before, *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-            .marquee-text { animation: none; }
-            html { scroll-behavior: auto; }
-        }
+    .topbar .status::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fg);
+      animation: pulse 2.5s ease-in-out infinite;
+    }
 
-        /* Animações Fluidas de Página */
-        @keyframes slideUpFade {
-            0% { opacity: 0; transform: translateY(40px); }
-            100% { opacity: 1; transform: translateY(0); }
-        }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: 0.25; }
+    }
 
-        /* BOTÃO DE MENU (MUTAÇÃO GEOMÉTRICA) */
-        .menu-toggle-btn {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            z-index: 200;
-            background: var(--bg-color);
-            color: var(--text-color);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            transition: all 0.3s ease;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
+    /* Estrutura principal */
+    main {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 4rem 2rem 3rem;
+    }
 
-        .menu-toggle-btn:hover {
-            background: var(--text-color);
-            color: var(--bg-color);
-        }
+    /* Hero */
+    .hero {
+      display: grid;
+      grid-template-columns: 340px 1fr;
+      gap: 4rem;
+      align-items: start;
+      margin-bottom: 4rem;
+    }
 
-        .menu-icon {
-            width: 30px;
-            height: 30px;
-            position: relative;
-            display: block;
-        }
+    .portrait {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #111;
+      margin-top: 0.5rem;
+      opacity: 0;
+      animation: fadeInUp 1.5s var(--ease-soft) 0.2s forwards;
+    }
 
-        .menu-icon span {
-            position: absolute;
-            height: 2px;
-            width: 30px;
-            background-color: currentColor;
-            left: 0;
-            top: 14px;
-            transform-origin: center;
-            transition: transform var(--transition-smooth);
-            will-change: transform;
-        }
+    /* FOTO */
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* Remove o filter para não causar "piscadas" ou re-renderização */
+      transform: scale(1);
+      /* Acelera a animação na GPU e aplica a curva suave */
+      will-change: transform; 
+      transition: transform 1.2s var(--ease-soft);
+    }
 
-        body:not(.menu-collapsed) .menu-icon span:nth-child(1) { transform: translate(0, -14px) rotate(0deg); }
-        body:not(.menu-collapsed) .menu-icon span:nth-child(2) { transform: translate(-14px, 0) rotate(-90deg); }
-        body:not(.menu-collapsed) .menu-icon span:nth-child(3) { transform: translate(14px, 0) rotate(90deg); }
-        body:not(.menu-collapsed) .menu-icon span:nth-child(4) { transform: translate(0, 14px) rotate(0deg); }
+    .portrait:hover img {
+      transform: scale(1.04); /* Zoom sutil */
+    }
 
-        body.menu-collapsed .menu-icon span:nth-child(1) { transform: translate(0, -12px) rotate(0deg); }
-        body.menu-collapsed .menu-icon span:nth-child(2) { transform: translate(0, -4px) rotate(0deg); }
-        body.menu-collapsed .menu-icon span:nth-child(3) { transform: translate(0, 4px) rotate(0deg); }
-        body.menu-collapsed .menu-icon span:nth-child(4) { transform: translate(0, 12px) rotate(0deg); }
+    .intro {
+      opacity: 0;
+      animation: fadeInUp 1.5s var(--ease-soft) 0.4s forwards;
+    }
 
-        /* PAINEL LATERAL (SIDEBAR) */
-        .sidebar {
-            width: 320px;
-            height: 100vh;
-            position: fixed;
-            top: 0;
-            left: 0;
-            border-right: 1px solid var(--border-color);
-            display: flex;
-            flex-direction: column;
-            background-color: var(--bg-color);
-            z-index: 100;
-            transform: translateX(0);
-            transition: transform var(--transition-smooth);
-        }
+    .intro h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 6vw, 4.5rem);
+      line-height: 0.95;
+      letter-spacing: -2px;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
 
-        .logo-area {
-            padding: 7rem 2rem 3rem 2rem;
-            border-bottom: 1px solid var(--border-color);
-        }
+    .roles {
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      margin-bottom: 2rem;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid var(--border);
+    }
 
-        .logo {
-            font-family: 'Syne', sans-serif;
-            font-size: 25px;
-            font-weight: 800;
-            text-transform: uppercase;
-            line-height: 0.9;
-            letter-spacing: -1px;
-        }
+    .presentation-text {
+      font-size: 1.15rem;
+      line-height: 1.7;
+      color: var(--muted);
+      margin-bottom: 1.5rem;
+    }
 
-        .nav-menu {
-            display: flex;
-            flex-direction: column;
-            flex-grow: 1;
-        }
+    .presentation-text strong {
+      color: var(--fg);
+      font-weight: 500;
+    }
 
-        .nav-btn {
-            background: none;
-            border: none;
-            border-bottom: 1px solid var(--border-color);
-            color: var(--text-color);
-            padding: 2rem;
-            text-align: left;
-            font-family: 'Syne', sans-serif;
-            font-size: 1.2rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            transition: all var(--transition-smooth);
-        }
+    .construction-note {
+      display: inline-block;
+      margin-top: 1rem;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--subtle);
+      border: 1px solid var(--border);
+      padding: 0.5rem 1rem;
+    }
 
-        .nav-btn:hover {
-            padding-left: 3rem;
-            background-color: rgba(255,255,255,0.03);
-        }
+    /* LISTA DE LINKS */
+    .links {
+      border-top: 1px solid var(--border);
+    }
 
-        .nav-btn.active-link {
-            background-color: var(--text-color);
-            color: var(--bg-color);
-            padding-left: 3rem;
-        }
+    .link-row {
+      display: grid;
+      grid-template-columns: 1fr auto auto;
+      align-items: center;
+      gap: 1.5rem;
+      padding: 1.75rem 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      opacity: 0;
+      animation: fadeInUp 1.5s var(--ease-soft) forwards;
+      
+      /* Em vez de animar padding (que causa reflow), vamos animar o background e a cor */
+      transition: background-color 0.8s ease, color 0.8s ease;
+    }
 
-        /* ÁREA DE CONTEÚDO PRINCIPAL */
-        .main-content {
-            margin-left: 320px;
-            width: calc(100% - 320px);
-            position: relative;
-            display: flex;
-            flex-direction: column;
-            min-height: 100vh;
-            transition: margin-left var(--transition-smooth), width var(--transition-smooth);
-        }
+    .links .link-row:nth-child(1) { animation-delay: 0.6s; }
+    .links .link-row:nth-child(2) { animation-delay: 0.7s; }
+    .links .link-row:nth-child(3) { animation-delay: 0.8s; }
+    .links .link-row:nth-child(4) { animation-delay: 0.9s; }
+    .links .link-row:nth-child(5) { animation-delay: 1.0s; }
 
-        body.menu-collapsed .sidebar { transform: translateX(-100%); }
-        body.menu-collapsed .main-content { margin-left: 0; width: 100%; }
+    .link-row:hover {
+      background: var(--fg);
+      color: var(--bg);
+    }
 
-        /* FAIXA CONTÍNUA (MARQUEE) */
-        .marquee-wrapper {
-            border-bottom: 1px solid var(--border-color);
-            padding: 1.5rem 0;
-            overflow: hidden;
-            white-space: nowrap;
-            background: var(--text-color);
-            color: var(--bg-color);
-            position: sticky;
-            top: 0;
-            z-index: 50;
-        }
+    /* Contentor interno para mover o texto suavemente sem quebrar o grid */
+    .link-content {
+      display: flex;
+      align-items: center;
+      width: 100%;
+      gap: 1.5rem;
+      transition: transform 1s var(--ease-soft);
+      will-change: transform;
+    }
 
-        .marquee-text {
-            display: inline-block;
-            font-family: 'Syne', sans-serif;
-            font-weight: 800;
-            font-size: 1.2rem;
-            text-transform: uppercase;
-            letter-spacing: 4px;
-            animation: marquee 25s linear infinite;
-        }
+    .link-row:hover .link-content {
+      transform: translateX(1rem); /* Substitui o padding-left */
+    }
 
-        @keyframes marquee {
-            0% { transform: translateX(0); }
-            100% { transform: translateX(-50%); }
-        }
+    .link-label {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.4rem, 3.2vw, 2.2rem);
+      letter-spacing: -0.5px;
+      text-transform: uppercase;
+      flex-grow: 1;
+    }
 
-        /* PÁGINAS */
-        .page {
-            display: none;
-            padding: 5rem 4rem;
-            max-width: 1400px;
-        }
+    .link-meta {
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      transition: color 0.8s ease;
+    }
 
-        .page.active { display: block; }
-        .animate-page { animation: slideUpFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .link-row:hover .link-meta { 
+      color: rgba(0, 0, 0, 0.6); 
+    }
 
-        .page-title {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(3rem, 6vw, 6rem);
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: -2px;
-            margin-bottom: 4rem;
-        }
+    .link-arrow {
+      font-size: 1.5rem;
+      font-weight: 400;
+      transition: transform 1s var(--ease-soft);
+      will-change: transform;
+    }
 
-        /* HERO TEXT */
-        .hero-text {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(4rem, 8vw, 8rem);
-            font-weight: 800;
-            line-height: 0.9;
-            letter-spacing: -3px;
-            text-transform: uppercase;
-            margin-bottom: 3rem;
-        }
+    .link-row:hover .link-arrow { 
+      transform: translate(3px, -3px); 
+    }
 
-        /* ESTILO DO E-MAIL */
-        .email-link {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-decoration: underline;
-            text-underline-offset: 4px;
-        }
-        
-        .email-link:hover {
-            color: rgba(255, 255, 255, 0.7);
-        }
+    /* Rodapé */
+    footer {
+      margin-top: 4rem;
+      padding: 2rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--subtle);
+      text-align: center;
+      max-width: 1080px;
+      margin-left: auto;
+      margin-right: auto;
+      opacity: 0;
+      animation: fadeInUp 1.5s var(--ease-soft) 1.2s forwards;
+    }
 
-        /* REDES SOCIAIS */
-        .links-container {
-            margin-top: 4rem;
-            padding-top: 3rem;
-            border-top: 1px solid var(--border-color);
-            max-width: 800px;
-        }
+    /* Responsivo */
+    @media (max-width: 860px) {
+      main { padding: 2.5rem 1.5rem 2rem; }
 
-        .social-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin-bottom: 4rem;
-        }
+      .hero {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+        margin-bottom: 3rem;
+      }
 
-        .social-link {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1.1rem;
-            color: var(--text-color);
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            position: relative;
-            padding-bottom: 5px;
-        }
+      .portrait {
+        aspect-ratio: 4 / 5;
+        max-width: 380px;
+        margin: 0 auto;
+      }
 
-        .social-link::after {
-            content: '';
-            position: absolute;
-            width: 0;
-            height: 1px;
-            bottom: 0;
-            left: 0;
-            background-color: var(--text-color);
-            transition: width var(--transition-smooth);
-        }
+      .intro h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); text-align: center; }
+      .roles { text-align: center; }
+      .presentation-text { font-size: 1.05rem; text-align: left; }
 
-        .social-link:hover::after { width: 100%; }
+      .link-row {
+        grid-template-columns: 1fr; /* Empilha no mobile para melhor leitura */
+        gap: 0.5rem;
+        padding: 1.5rem 0;
+      }
 
-        /* TRACKLIST / MÚSICAS */
-        .track-list { display: grid; grid-template-columns: 1fr; border-top: 1px solid var(--border-color); }
-        .track-item { display: grid; grid-template-columns: 2fr 1fr 1fr; align-items: center; padding: 2.5rem 1rem; border-bottom: 1px solid var(--border-color); transition: all var(--transition-smooth); }
-        .track-item:hover { background-color: var(--text-color); color: var(--bg-color); padding-left: 2.5rem; }
-        .track-info h3 { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 700; letter-spacing: -1px; }
-        .track-tag { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.7; }
-        
-        .play-btn {
-            justify-self: end; background: transparent; color: inherit; border: 1px solid currentColor; padding: 1rem 3rem;
-            font-family: 'Space Grotesk', sans-serif; text-transform: uppercase; letter-spacing: 2px; transition: all 0.3s ease;
-        }
-        .play-btn:hover { background: var(--bg-color); color: var(--text-color); }
-        .track-item:hover .play-btn:hover { background: var(--bg-color); color: var(--text-color); border-color: var(--bg-color); }
+      .link-content {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+      
+      .link-row:hover .link-content {
+        transform: translateX(0.5rem);
+      }
 
-        /* BOTÃO DE VOLTAR COM SETA */
-        .back-btn {
-            border: none;
-            background: transparent;
-            color: var(--text-color);
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            z-index: 10;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            transition: opacity var(--transition-smooth);
-        }
-        .back-btn:hover { opacity: 0.6; }
+      .link-arrow {
+        display: none; /* Esconde a setinha no mobile para não poluir */
+      }
+    }
 
-        /* PLAYER DE ÁUDIO (JANELA FLUTUANTE) */
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            z-index: 300;
-            display: grid;
-            place-items: center;
-            padding: 2rem;
-            background: rgba(0, 0, 0, 0.7);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease;
-        }
-        .modal-overlay.is-open { opacity: 1; visibility: visible; }
-
-        .player-window {
-            position: relative;
-            width: 100%; 
-            max-width: 900px; 
-            background: var(--bg-color);
-            border: 1px solid var(--text-color);
-            display: flex;
-            flex-direction: column; 
-            transform: translateY(1rem);
-            transition: transform 0.3s ease, max-width 0.3s ease;
-        }
-        .modal-overlay.is-open .player-window { transform: translateY(0); }
-
-        .player-header {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            gap: 1rem;
-            padding: 1.5rem;
-            border-bottom: 1px solid var(--border-color);
-        }
-
-        .player-back {
-            position: static;
-        }
-
-        .player-title-text {
-            font-family: 'Syne', sans-serif;
-            text-transform: uppercase;
-            font-size: 1.3rem;
-            margin: 0;
-        }
-
-        .player-frame {
-            display: block;
-            width: 100%;
-            border: 0;
-            background: transparent;
-            transition: height 0.3s ease;
-        }
-
-        .player-message {
-            display: none;
-            padding: 4rem 1rem;
-            color: rgba(255, 255, 255, 0.7);
-            text-align: center;
-        }
-        .player-message.is-visible { display: block; }
-
-        /* PÁGINA DE TEXTO (DESLIZANTE) */
-        .text-page-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100vw;
-            height: 100vh;
-            z-index: 400;
-            background-color: var(--bg-color);
-            overflow-y: auto;
-            visibility: hidden;
-            transform: translateX(100%);
-            transition: transform var(--transition-smooth), visibility var(--transition-smooth);
-        }
-        
-        .text-page-overlay.is-open {
-            visibility: visible;
-            transform: translateX(0);
-        }
-
-        .text-page-back {
-            position: fixed;
-            top: 2rem;
-            left: 2rem;
-            background-color: var(--bg-color);
-            padding: 0.5rem 1rem 0.5rem 0;
-        }
-
-        .text-page-content {
-            max-width: 800px;
-            margin: 0 auto;
-            padding: 8rem 2rem 6rem 2rem;
-        }
-
-        /* LISTA DE ARTIGOS */
-        .artigo-item {
-            border-bottom: 1px solid var(--border-color);
-            transition: all var(--transition-smooth);
-        }
-        .artigo-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 2.5rem 0;
-            transition: all var(--transition-smooth);
-        }
-        .artigo-titulo {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(1.5rem, 3vw, 2.5rem);
-            font-weight: 700;
-            letter-spacing: -1px;
-            transition: color var(--transition-smooth);
-        }
-        .artigo-item:hover .artigo-header { padding-left: 1rem; }
-        .artigo-item:hover .artigo-titulo { color: rgba(255, 255, 255, 0.5); }
-        .artigo-data {
-            font-family: 'Space Grotesk', sans-serif;
-            font-size: 1rem;
-            font-weight: 400;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            opacity: 0.5;
-        }
-        
-        /* CONTEÚDO DENTRO DA PÁGINA DO TEXTO */
-        .text-title-text {
-            font-family: 'Syne', sans-serif;
-            font-size: clamp(2rem, 5vw, 4rem);
-            line-height: 1.1;
-            letter-spacing: -1px;
-            margin-bottom: 1rem;
-            text-transform: uppercase;
-        }
-
-        .text-date-text {
-            margin-bottom: 4rem;
-            display: block;
-        }
-
-        .artigo-conteudo-modal {
-            font-size: 1.2rem;
-            line-height: 1.8;
-            color: rgba(255, 255, 255, 0.8);
-        }
-        .artigo-conteudo-modal p { margin-bottom: 2rem; }
-
-        /* RODAPÉ GLOBAL (COPYRIGHT) */
-        .site-footer {
-            margin-top: auto;
-            padding: 2rem 4rem;
-            border-top: 1px solid var(--border-color);
-            font-size: 0.8rem;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            color: var(--text-color);
-            opacity: 0.6;
-        }
-
-        /* (11) BOTÃO VOLTAR AO TOPO */
-        .back-to-top {
-            position: fixed;
-            bottom: 2rem;
-            right: 2rem;
-            width: 50px;
-            height: 50px;
-            border: 1px solid var(--border-color);
-            background: var(--bg-color);
-            color: var(--text-color);
-            font-size: 1.5rem;
-            z-index: 90;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.3s ease, visibility 0.3s ease, background 0.3s ease, color 0.3s ease;
-        }
-        .back-to-top.visible {
-            opacity: 1;
-            visibility: visible;
-        }
-        .back-to-top:hover {
-            background: var(--text-color);
-            color: var(--bg-color);
-        }
-
-        /* RESPONSIVO MÓVEL */
-        @media (max-width: 900px) {
-            html, body { overflow-x: hidden; max-width: 100%; }
-            body { flex-direction: column; }
-            
-            .sidebar { width: 280px; border-right: 1px solid var(--border-color); z-index: 150; }
-            .nav-menu { flex-direction: column; }
-            .main-content { margin-left: 0 !important; width: 100% !important; max-width: 100vw; }
-            .page { padding: 6rem 1.5rem 4rem 1.5rem; width: 100%; box-sizing: border-box; }
-            
-            .email-link {
-                white-space: nowrap;
-                font-size: min(5.5vw, 1.5rem);
-                display: block;
-                width: 100%;
-            }
-
-            .track-item { grid-template-columns: 1fr; gap: 1rem; padding: 2rem 1rem; }
-            .track-item:hover { padding-left: 1rem; }
-            .play-btn { justify-self: start; width: 100%; }
-
-            .hero-text { font-size: clamp(2.5rem, 10vw, 4rem); word-break: normal; line-height: 1.1; margin-bottom: 1.5rem; }
-            
-            .page-title { font-size: clamp(2rem, 9vw, 3rem); word-break: normal; }
-            .logo { word-break: normal; }
-            
-            .modal-overlay { padding: 1rem; }
-            .player-header { padding: 1.5rem 1rem; }
-            
-            .artigo-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
-            
-            .text-page-back { top: 1.5rem; left: 1.5rem; }
-            .text-page-content { padding: 6rem 1.5rem 4rem 1.5rem; }
-
-            .site-footer { padding: 2rem 1.5rem; text-align: center; }
-
-            .back-to-top { bottom: 1.25rem; right: 1.25rem; width: 44px; height: 44px; }
-        }
-    </style>
+    /* Respeito à acessibilidade */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <!-- Aplicar estado inicial do menu ANTES da sidebar renderizar (evita flash) -->
-    <script>
-        if (window.innerWidth <= 900) {
-            document.body.classList.add('menu-collapsed');
-        }
-    </script>
+  <header class="topbar">
+    <span>Raphael Meireles</span>
+    <span class="status">Portfólio em breve</span>
+  </header>
 
-    <!-- (3) aria-expanded e aria-controls no botão do menu -->
-    <!-- (4) Ícone decorativo com aria-hidden -->
-    <button id="menu-toggle" class="menu-toggle-btn"
-            aria-label="Abrir menu"
-            aria-expanded="true"
-            aria-controls="sidebar"
-            type="button">
-        <div class="menu-icon" aria-hidden="true">
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
-        </div>
-    </button>
+  <main>
 
-    <aside class="sidebar" id="sidebar">
-        <div class="logo-area">
-            <div class="logo">DJ Rapha<br>Meireles</div>
-        </div>
-        <nav class="nav-menu" aria-label="Navegação principal">
-            <!-- (9) data-page em vez de onclick -->
-            <button class="nav-btn active-link" data-page="apresentacao" type="button">Apresentação</button>
-            <button class="nav-btn" data-page="textos" type="button">Textos</button>
-        </nav>
-    </aside>
+    <section class="hero" aria-label="Apresentação">
+      <figure class="portrait">
+        <img src="retrato.jpg" alt="DJ Rapha Meireles na controladora, com bandeira arco-íris ao fundo" loading="lazy">
+      </figure>
 
-    <main class="main-content">
+      <div class="intro">
+        <h1>DJ Rapha<br>Meireles</h1>
+        <p class="roles">Compositor · Sound Designer · DJ — São Paulo, SP</p>
         
-        <div class="marquee-wrapper" aria-hidden="true">
-            <div class="marquee-text">
-                MÚSICA ELETRÔNICA EXPERIMENTAL &nbsp;&nbsp;//&nbsp;&nbsp; COMPOSIÇÃO &nbsp;&nbsp;//&nbsp;&nbsp; PERFORMANCE &nbsp;&nbsp;//&nbsp;&nbsp; DESIGN SONORO &nbsp;&nbsp;//&nbsp;&nbsp; MÚSICA ELETRÔNICA EXPERIMENTAL &nbsp;&nbsp;//&nbsp;&nbsp; COMPOSIÇÃO &nbsp;&nbsp;//&nbsp;&nbsp; PERFORMANCE &nbsp;&nbsp;//&nbsp;&nbsp; DESIGN SONORO &nbsp;&nbsp;//&nbsp;&nbsp;
-            </div>
-        </div>
-
-        <section id="apresentacao" class="page active animate-page">
-            <div class="hero-text">DJ RAPHA<br>MEIRELES</div>
-            
-            <div style="max-width: 800px; font-size: 1.5rem; line-height: 1.6; margin-top: 3rem;">
-                
-                <div style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">
-                    <p style="margin-bottom: 1.5rem;">Quais são os limites entre o possível e o improvável na composição musical? Eu não sei, mas explorar esse limiar é uma das coisas que me fascinam.</p>
-                    <p style="margin-bottom: 1.5rem;">Eu, Raphael Meireles (DJ Rapha Meireles), natural de Taboão da Serra (SP), lido com a composição de música eletrônica desde meus quinze anos, quando comecei a explorar isso como um hobby, de maneira completamente autodidata. Depois de um tempo, percebi que era isso que eu queria.</p>
-                    <p style="margin-bottom: 1.5rem;">Assim, fui para Pelotas (RS) cursar o bacharelado em Música – Composição na Universidade Federal de Pelotas, no qual me formei em 2025. Dentro da universidade, o mundo da música ganhou nova cor para mim: essa experiência me forneceu conhecimento não só teórico, mas também histórico, técnico, social, filosófico da música. São muitas as possibilidades, e vasto esse universo.</p>
-                    <p style="margin-bottom: 1.5rem;">Foi na universidade que lidei, também, com escrita pesquisa e acadêmica. Fui bolsista de Iniciação Científica e bolsista do PET – DT (Diversidade e Tolerância). Apresentei trabalhos em congressos locais, como a SIIEPE, fiz apresentações artísticas e me envolvi com muitas pessoas que, assim como eu, têm essa aspiração em serem artistas. Isso foi inspirador.</p>
-                    <p style="margin-bottom: 1.5rem;">Depois de me formar, voltei a Taboão da Serra e, daqui para o mundo, estou explorando meu fazer artístico. Toco como DJ, faço parte do Coletivo EmFrente, continuo compondo minhas músicas e, agora mais do que nunca, compartilhando-as em meus canais oficiais. Além disso, lido com produção, edição de áudio, mixagem, síntese sonora e assim por diante. Não só em meu próprio trabalho, mas também em projetos de outros artistas. Meus gêneros musicais são diversos: componho música eletrônica experimental, subgêneros da EDM como o techno e o house, funk, música ambiente e trilha sonora. </p>
-                    <p style="margin-bottom: 1.5rem;">Através de minhas contas nas redes sociais e nos canais de streaming no SoundCloud, no YouTube e no Bandcamp, é possível acompanhar meus projetos e lançamentos e, através do e-mail abaixo, é possível entrar em contato comigo.</p>
-                </div>
-
-                <p style="text-transform: uppercase; letter-spacing: 2px; font-size: 1rem; margin-top: 4rem; margin-bottom: 1rem; opacity: 0.6;">Contato & Booking</p>
-                <a href="mailto:djraphameireles@gmail.com" class="email-link">djraphameireles@gmail.com</a>
-            </div>
-
-            <div class="links-container">
-                <div style="color: rgba(255,255,255,0.7); font-size: 1.2rem; margin-bottom: 2rem;">
-                    <p>Todo o meu material, incluindo minhas músicas autorais e meus DJ sets, encontra-se disponível nos meus perfis oficiais. Escolha a plataforma de sua preferência abaixo para ouvir o meu trabalho:</p>
-                </div>
-                
-                <!-- (6) rel="noopener noreferrer" em links externos -->
-                <div class="social-links">
-                    <a href="https://www.instagram.com/raphameireles" target="_blank" rel="noopener noreferrer" class="social-link">Instagram</a>
-                    <a href="https://www.youtube.com/@DJRaphaMeireles/" target="_blank" rel="noopener noreferrer" class="social-link">YouTube</a>
-                    <a href="https://soundcloud.com/djraphameireles" target="_blank" rel="noopener noreferrer" class="social-link">SoundCloud</a>
-                    <a href="https://djraphameireles.bandcamp.com/" target="_blank" rel="noopener noreferrer" class="social-link">Bandcamp</a>
-                </div>
-            </div>
-        </section>
-
-        <section id="textos" class="page">
-            <h2 class="page-title">Textos</h2>
-                 <div style="color: rgba(255,255,255,0.7); font-size: 1.2rem;">
-                    <p style="margin-bottom: 1.5rem;">Clique e descubra minhas reflexões sobre música, arte e cultura.</p>
-                 </div>
-
-            <div style="max-width: 800px; font-size: 1.5rem; line-height: 1.6; margin-top: 3rem;">
-                <div style="color: rgba(255,255,255,0.7); font-size: 2rem;">
-                    <p style="margin-bottom: 1.5rem;">    Em breve...</p>
-                </div>
-            </div>
-        </section>
-
-        <!-- RODAPÉ FIXO NO FINAL DO CONTEÚDO PRINCIPAL -->
-        <footer class="site-footer">
-            © 2026 DJ Rapha Meireles. Todos os direitos reservados.
-        </footer>
-
-    </main>
-
-    <!-- (11) Botão flutuante "voltar ao topo" -->
-    <button id="back-to-top" class="back-to-top" aria-label="Voltar ao topo" type="button">↑</button>
-
-    <!-- MODAL DO PLAYER DE MÚSICA -->
-    <div id="player-modal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="player-title" aria-hidden="true">
-        <div id="player-window" class="player-window">
-            <div class="player-header">
-                <button id="player-close" class="back-btn player-back" type="button" aria-label="Voltar">&#8592; Voltar</button>
-                <h2 id="player-title" class="player-title-text"></h2>
-            </div>
-            <iframe id="player-frame" class="player-frame" title="Player de música" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
-            <p id="player-message" class="player-message">O link deste player ainda será adicionado.</p>
-        </div>
-    </div>
-
-    <!-- NOVA PÁGINA DE TEXTOS (DESLIZANTE) -->
-    <div id="text-modal" class="text-page-overlay" role="dialog" aria-modal="true" aria-labelledby="text-modal-title" aria-hidden="true">
-        <button id="text-close" class="back-btn text-page-back" type="button" aria-label="Voltar">&#8592; Voltar</button>
+        <p class="presentation-text">
+          <strong>Raphael Meireles</strong> é compositor, sound designer, produtor musical e DJ. Formado em Música – Composição pela UFPel, atua na interseção entre a música eletrônica experimental, o funk e o audiovisual.
+        </p>
         
-        <div class="text-page-content">
-            <h2 id="text-modal-title" class="text-title-text"></h2>
-            <span id="text-modal-date" class="artigo-data text-date-text"></span>
-            <div id="text-modal-body" class="artigo-conteudo-modal"></div>
+        <p class="presentation-text">
+          Entre trilhas sonoras para cinema e produções digitais, e sets que passeiam pelo techno, house e batidas periféricas, seu trabalho carrega um rigor técnico aliado à pesquisa rítmica e à estética independente.
+        </p>
+
+        <span class="construction-note">Novo site em desenvolvimento</span>
+      </div>
+    </section>
+
+    <nav class="links" aria-label="Canais e contato">
+
+      <a href="https://soundcloud.com/djraphameireles" class="link-row" target="_blank" rel="noopener noreferrer">
+        <div class="link-content">
+          <span class="link-label">SoundCloud</span>
+          <span class="link-meta">Sets e faixas</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
         </div>
-    </div>
+      </a>
 
-    <script>
-        const body = document.body;
+      <a href="https://www.youtube.com/@DJRaphaMeireles/" class="link-row" target="_blank" rel="noopener noreferrer">
+        <div class="link-content">
+          <span class="link-label">YouTube</span>
+          <span class="link-meta">Vídeos e sets filmados</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
 
-        // ==========================================
-        // (3) Estado inicial do aria-expanded
-        // ==========================================
-        const menuToggle = document.getElementById('menu-toggle');
+      <a href="https://www.instagram.com/raphameireles" class="link-row" target="_blank" rel="noopener noreferrer">
+        <div class="link-content">
+          <span class="link-label">Instagram</span>
+          <span class="link-meta">Bastidores e agenda</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
 
-        function atualizarAriaMenu() {
-            const collapsed = body.classList.contains('menu-collapsed');
-            menuToggle.setAttribute('aria-expanded', String(!collapsed));
-            menuToggle.setAttribute('aria-label', collapsed ? 'Abrir menu' : 'Fechar menu');
-        }
-        atualizarAriaMenu();
+      <a href="https://djraphameireles.bandcamp.com/" class="link-row" target="_blank" rel="noopener noreferrer">
+        <div class="link-content">
+          <span class="link-label">Bandcamp</span>
+          <span class="link-meta">Catálogo autoral</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
 
-        function toggleMenu() {
-            body.classList.toggle('menu-collapsed');
-            atualizarAriaMenu();
-        }
-        menuToggle.addEventListener('click', toggleMenu);
+      <a href="mailto:djraphameireles@gmail.com?subject=Contato%20%E2%80%94%20Or%C3%A7amento%20%2F%20Booking" class="link-row">
+        <div class="link-content">
+          <span class="link-label">E-mail</span>
+          <span class="link-meta">Orçamento · Booking</span>
+          <span class="link-arrow" aria-hidden="true">↗</span>
+        </div>
+      </a>
 
-        // ==========================================
-        // (9) Navegação via addEventListener + data-page
-        // (1) Não fechar menu no desktop ao navegar
-        // ==========================================
-        function mudarPagina(idDaPagina, botaoClicado) {
-            const paginas = document.querySelectorAll('.page');
-            const botoes = document.querySelectorAll('.nav-btn');
+    </nav>
 
-            paginas.forEach(pagina => pagina.classList.remove('active', 'animate-page'));
-            botoes.forEach(botao => botao.classList.remove('active-link'));
+  </main>
 
-            const paginaAlvo = document.getElementById(idDaPagina);
-            if (!paginaAlvo) return;
+  <footer>
+    © <span id="year"></span> Raphael Meireles — DJ Rapha Meireles
+  </footer>
 
-            botaoClicado.classList.add('active-link');
-            
-            void paginaAlvo.offsetWidth; 
-            paginaAlvo.classList.add('active', 'animate-page');
-            
-            // Fecha o menu apenas no mobile (no desktop a sidebar faz parte do layout)
-            if (window.innerWidth <= 900) {
-                body.classList.add('menu-collapsed');
-                atualizarAriaMenu();
-            }
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        document.querySelectorAll('.nav-btn').forEach((btn) => {
-            btn.addEventListener('click', () => mudarPagina(btn.dataset.page, btn));
-        });
-
-        // ==========================================
-        // (13) Scroll lock robusto para iOS
-        // ==========================================
-        let scrollPos = 0;
-
-        function lockScroll() {
-            scrollPos = window.scrollY || window.pageYOffset;
-            body.style.top = `-${scrollPos}px`;
-            body.classList.add('player-open');
-        }
-
-        function unlockScroll() {
-            body.classList.remove('player-open');
-            body.style.top = '';
-            window.scrollTo(0, scrollPos);
-        }
-
-        // ==========================================
-        // (2) Focus trap reutilizável
-        // ==========================================
-        const FOCUSABLE_SELECTOR =
-            'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), ' +
-            'textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
-
-        function getFocusable(container) {
-            return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR))
-                .filter(el => el.offsetParent !== null || el.tagName === 'IFRAME');
-        }
-
-        function trapFocus(e, container) {
-            if (e.key !== 'Tab') return;
-            const focusable = getFocusable(container);
-            if (!focusable.length) return;
-            const first = focusable[0];
-            const last = focusable[focusable.length - 1];
-            if (e.shiftKey && document.activeElement === first) {
-                e.preventDefault();
-                last.focus();
-            } else if (!e.shiftKey && document.activeElement === last) {
-                e.preventDefault();
-                first.focus();
-            }
-        }
-
-        // ==========================================
-        // LÓGICA DO MODAL DE ÁUDIO
-        // ==========================================
-        const playerModal = document.getElementById('player-modal');
-        const playerWindow = document.getElementById('player-window');
-        const playerFrame = document.getElementById('player-frame');
-        const playerTitle = document.getElementById('player-title');
-        const playerMessage = document.getElementById('player-message');
-        const playerClose = document.getElementById('player-close');
-        let ultimoBotaoPlayer;
-
-        // (12) Tratamento de falha no carregamento do iframe
-        playerFrame.addEventListener('error', () => {
-            playerFrame.style.display = 'none';
-            playerMessage.textContent = 'Não foi possível carregar o player. Tente novamente mais tarde.';
-            playerMessage.classList.add('is-visible');
-        });
-
-        function abrirPlayer(botao) {
-            ultimoBotaoPlayer = botao;
-            playerTitle.textContent = botao.dataset.playerTitle || '';
-            playerFrame.src = botao.dataset.playerUrl || '';
-            
-            if (botao.dataset.playerHeight) {
-                playerFrame.style.height = botao.dataset.playerHeight;
-                playerFrame.style.aspectRatio = 'unset'; 
-            } else {
-                playerFrame.style.height = 'auto';
-                playerFrame.style.aspectRatio = '16 / 9'; 
-            }
-
-            if (botao.dataset.playerWidth) {
-                playerWindow.style.maxWidth = botao.dataset.playerWidth;
-            } else {
-                playerWindow.style.maxWidth = '900px';
-            }
-
-            playerFrame.style.display = botao.dataset.playerUrl ? 'block' : 'none';
-            playerMessage.textContent = 'O link deste player ainda será adicionado.';
-            playerMessage.classList.toggle('is-visible', !botao.dataset.playerUrl);
-            playerModal.classList.add('is-open');
-            playerModal.setAttribute('aria-hidden', 'false');
-            lockScroll();
-            playerClose.focus();
-        }
-
-        function fecharPlayer() {
-            playerModal.classList.remove('is-open');
-            playerModal.setAttribute('aria-hidden', 'true');
-            playerFrame.src = '';
-            unlockScroll();
-            if (ultimoBotaoPlayer) ultimoBotaoPlayer.focus();
-        }
-
-        document.querySelectorAll('.play-btn').forEach((botao) => {
-            botao.addEventListener('click', () => abrirPlayer(botao));
-        });
-
-        playerClose.addEventListener('click', fecharPlayer);
-
-        // (2) Focus trap dentro do player
-        playerModal.addEventListener('keydown', (e) => trapFocus(e, playerModal));
-
-        // ==========================================
-        // LÓGICA DA PÁGINA DE TEXTOS
-        // ==========================================
-        const textModal = document.getElementById('text-modal');
-        const textModalTitle = document.getElementById('text-modal-title');
-        const textModalDate = document.getElementById('text-modal-date');
-        const textModalBody = document.getElementById('text-modal-body');
-        const textClose = document.getElementById('text-close');
-        let ultimoBotaoTexto;
-
-        function abrirTexto(elemento) {
-            ultimoBotaoTexto = elemento;
-            
-            const titulo = elemento.querySelector('.artigo-titulo').textContent;
-            const data = elemento.querySelector('.artigo-data').textContent;
-            const conteudo = elemento.querySelector('.artigo-conteudo-oculto').innerHTML;
-
-            textModalTitle.textContent = titulo;
-            textModalDate.textContent = data;
-            textModalBody.innerHTML = conteudo;
-
-            textModal.classList.add('is-open');
-            textModal.setAttribute('aria-hidden', 'false');
-            lockScroll();
-            
-            textModal.scrollTop = 0;
-            
-            textClose.focus();
-        }
-
-        function fecharTexto() {
-            textModal.classList.remove('is-open');
-            textModal.setAttribute('aria-hidden', 'true');
-            unlockScroll();
-            if (ultimoBotaoTexto) ultimoBotaoTexto.focus();
-        }
-
-        textClose.addEventListener('click', fecharTexto);
-
-        // (2) Focus trap dentro do modal de texto
-        textModal.addEventListener('keydown', (e) => trapFocus(e, textModal));
-
-        // ==========================================
-        // (2) ESC fecha qualquer modal aberto
-        // ==========================================
-        document.addEventListener('keydown', (e) => {
-            if (e.key !== 'Escape') return;
-            if (playerModal.classList.contains('is-open')) fecharPlayer();
-            if (textModal.classList.contains('is-open')) fecharTexto();
-        });
-
-        // ==========================================
-        // (11) Botão "voltar ao topo"
-        // ==========================================
-        const backToTop = document.getElementById('back-to-top');
-
-        function atualizarBackToTop() {
-            backToTop.classList.toggle('visible', window.scrollY > 800);
-        }
-        window.addEventListener('scroll', atualizarBackToTop, { passive: true });
-        atualizarBackToTop();
-
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-    </script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
 </body>
 </html>
